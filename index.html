@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Desktop Apps & Permissions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --pink:#ffd6e7;
+    --pink-dark:#f4a6c1;
+    --silver:#f3f4f6;
+    --silver-dark:#cfd4dc;
+    --text:#2b2b2b;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ffeaf3,#f5f5f5);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,var(--pink-dark),var(--silver-dark));
+    padding:40px;
+    text-align:center;
+    color:#5a2b3a;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+header h1{
+    margin:0;
+    font-size:28px;
+}
+
+header p{
+    margin-top:8px;
+    font-size:14px;
+}
+
+/* GRID */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-left:6px solid var(--pink-dark);
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    background:#fff7fb;
+    border-left:6px solid var(--silver-dark);
+}
+
+.card h3{
+    margin-top:0;
+    color:#b04a73;
+}
+
+.tag{
+    display:inline-block;
+    background:var(--pink);
+    padding:4px 10px;
+    border-radius:10px;
+    font-size:12px;
+    margin-bottom:10px;
+    color:#6b2c44;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    width:85%;
+    max-width:700px;
+    animation:pop 0.25s ease;
+    border-left:6px solid var(--pink-dark);
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.close{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    color:#d6336c;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+    background:#f2f2f2;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AI Desktop Apps & Permissions</h1>
+<p>Agentic OS • Security • Least Privilege • AI Execution Control</p>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card" onclick="openPopup('p1')">
+<span class="tag">Core Idea</span>
+<h3>Agentic Desktop AI</h3>
+<p>AI operates inside desktop environments with controlled system access</p>
+</div>
+
+<div class="card" onclick="openPopup('p2')">
+<span class="tag">Security Model</span>
+<h3>Least Privilege Access</h3>
+<p>AI only gets minimal required permissions</p>
+</div>
+
+<div class="card" onclick="openPopup('p3')">
+<span class="tag">OS Integration</span>
+<h3>File & System Access</h3>
+<p>Scoped read/write permissions for folders and apps</p>
+</div>
+
+<div class="card" onclick="openPopup('p4')">
+<span class="tag">Control Layer</span>
+<h3>User Consent Flow</h3>
+<p>Human approval required before sensitive actions</p>
+</div>
+
+<div class="card" onclick="openPopup('p5')">
+<span class="tag">Execution Model</span>
+<h3>Tool-Based Actions</h3>
+<p>AI uses APIs, shell commands, and desktop tools</p>
+</div>
+
+<div class="card" onclick="openPopup('p6')">
+<span class="tag">Safety Layer</span>
+<h3>Permission Auditing</h3>
+<p>Every action is logged, monitored, and traceable</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup()">×</span>
+<div id="popup-text"></div>
+</div>
+</div>
+
+<footer>
+AI desktop systems are shifting from open autonomy → controlled, permission-based agent execution.
+</footer>
+
+<script>
+function openPopup(id){
+
+const data = {
+
+p1: `
+<b>Agentic Desktop AI:</b><br><br>
+AI systems are integrated directly into operating systems, allowing them to perform tasks like file management, automation, and application control.<br><br>
+They act as <b>digital agents</b> inside the desktop environment rather than external chat tools.
+`,
+
+p2: `
+<b>Least Privilege Access Model:</b><br><br>
+AI agents are restricted to only the permissions they need.<br><br>
+Example:
+<ul>
+<li>Read-only access to specific folders</li>
+<li>No system-wide admin access by default</li>
+<li>Scoped API permissions</li>
+</ul>
+This reduces attack surface and increases safety.
+`,
+
+p3: `
+<b>OS-Level Integration:</b><br><br>
+AI interacts with the operating system through controlled APIs:
+<ul>
+<li>File system read/write access</li>
+<li>Application launching</li>
+<li>Clipboard and window context</li>
+</ul>
+All access is sandboxed and permission-controlled.
+`,
+
+p4: `
+<b>User Consent Flow:</b><br><br>
+Before executing sensitive operations, AI must request explicit approval.<br><br>
+This includes:
+<ul>
+<li>Deleting files</li>
+<li>Accessing personal documents</li>
+<li>Installing or running software</li>
+</ul>
+Human-in-the-loop ensures safety.
+`,
+
+p5: `
+<b>Tool-Based Execution:</b><br><br>
+AI does not directly “do” actions—it calls tools:
+<ul>
+<li>Shell commands</li>
+<li>API functions</li>
+<li>Automation scripts</li>
+</ul>
+This is known as <b>function calling architecture</b>.
+`,
+
+p6: `
+<b>Permission Auditing:</b><br><br>
+All AI actions are:
+<ul>
+<li>Logged</li>
+<li>Traceable</li>
+<li>Reviewable</li>
+</ul>
+This creates accountability in agentic systems and prevents misuse.
+`
+};
+
+document.getElementById("popup-text").innerHTML = data[id];
+document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
